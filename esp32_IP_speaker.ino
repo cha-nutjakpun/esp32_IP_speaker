@@ -255,14 +255,14 @@ void loop() {
       // ลูปส่งข้อมูลเสียงตราบใดที่ Client ยังต่ออยู่
       while (rtspClient.connected()) {
         // อ่านข้อมูลเสียงดิจิตอลจาก I2S ไมโครโฟน
-        //i2s_read(I2S_PORT, &audioBuffer, bufferSize, &bytesRead, portMAX_DELAY);
+        i2s_read(I2S_PORT, &audioBuffer, bufferSize, &bytesRead, portMAX_DELAY);
         
-        //if (bytesRead > 0) {
+        if (bytesRead > 0) {
           // ส่งแพ็กเก็ตเสียงดิบออกไปยัง RTSP Client
-        //  rtspClient.write(audioBuffer, bytesRead);
-        //}
-        i2s.write(data, len); 
-        updateDisplay("WS NOW PLAYING:", "Broadcasting...");
+          rtspClient.write(audioBuffer, bytesRead);
+        }
+        //i2s.write(data, len); 
+        //updateDisplay("WS NOW PLAYING:", "Broadcasting...");
       }
       rtspClient.stop();
       Serial.println("RTSP Client disconnected");
